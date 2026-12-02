@@ -15,8 +15,6 @@ code = lambda t: C.append(("code", t))
 fig = lambda path, cap: C.append(("fig", path, cap))
 
 title("DevOps Mini Project")
-sub("End-to-End CI/CD Pipeline with Kubernetes and Monitoring")
-sub("Name: ______________________          Register No: 2547116          Date: 02-12-2026")
 
 h("1. Aim")
 p("To build a small end-to-end DevOps project in which code pushed to Git is automatically tested, built and "
