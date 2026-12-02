@@ -1,0 +1,27 @@
+Jenkins ci-cd build #1 (first run, registers parameters): SUCCESS
+
+$ kubectl -n stall-prod get deploy -o wide
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                             SELECTOR
+chai-blue    3/3     3            3           47h   chai-stall   localhost:30500/chai-stall:1.0.2   app.kubernetes.io/instance=chai-blue,app.kubernetes.io/name=chai-stall
+chai-green   3/3     3            3           47h   chai-stall   localhost:30500/chai-stall:1.0.4   app.kubernetes.io/instance=chai-green,app.kubernetes.io/name=chai-stall
+
+$ kubectl get servicemonitor -A
+NAMESPACE    NAME                                       AGE
+stall-demo   chai-stall                                 12h
+
+$ PromQL: count by (namespace) (up{job="chai-stall"})
+
+   {'namespace': 'stall-demo'} = 2
+
+$ PromQL: up{job="chai-stall", namespace="stall-prod"}
+   (no series)
+
+$ cat ~/chai-stall/chart/chai-stall/values-prod.yaml
+# Production: THREE replicas behind the Gateway, protected against drains, with network rules.
+# Three (not one or two) so a release is VISIBLE: rolling moves one Pod at a time (3 -> 4 -> 3 ...), a canary of 40% really
+# splits customers, and a node can fail without taking the stall down. Real production sizes this from load, not from a lesson.
+replicaCount: 3
+podDisruptionBudget:
+  enabled: true
+networkPolicy:
+  enabled: true

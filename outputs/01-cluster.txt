@@ -1,0 +1,53 @@
+$ kubectl get nodes -o wide
+NAME                STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                      CONTAINER-RUNTIME
+z2h-control-plane   Ready    control-plane   2d12h   v1.31.0   172.25.0.4    <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2   containerd://1.7.18
+
+$ kubectl get ns
+NAME                   STATUS   AGE
+cicd                   Active   2d12h
+default                Active   2d12h
+envoy-gateway-system   Active   2d12h
+kube-node-lease        Active   2d12h
+kube-public            Active   2d12h
+kube-system            Active   2d12h
+local-path-storage     Active   2d12h
+mail                   Active   2d12h
+monitoring             Active   12h
+observability          Active   12h
+stall-demo             Active   12h
+stall-prod             Active   2d12h
+stall-staging          Active   2d12h
+
+$ kubectl get pods -A | grep -vE "kube-system|local-path"
+NAMESPACE              NAME                                                        READY   STATUS      RESTARTS        AGE
+cicd                   gitea-86cd45996d-262jw                                      1/1     Running     3 (2m16s ago)   2d12h
+cicd                   jenkins-0                                                   2/2     Running     0               104s
+cicd                   registry-f9554f5bf-z2rc6                                    1/1     Running     3 (2m16s ago)   2d12h
+envoy-gateway-system   envoy-gateway-68956484df-wptbp                              1/1     Running     6 (85s ago)     2d12h
+envoy-gateway-system   envoy-stall-prod-chai-28bbb749-749bb88bfb-kf5zk             2/2     Running     6 (2m16s ago)   2d11h
+mail                   mailpit-57c85ffdc4-wr7v5                                    1/1     Running     3 (2m16s ago)   2d12h
+monitoring             alertmanager-kube-prometheus-stack-alertmanager-0           2/2     Running     2 (2m16s ago)   12h
+monitoring             kube-prometheus-stack-grafana-6598f44c85-ndxwn              3/3     Running     3 (2m16s ago)   12h
+monitoring             kube-prometheus-stack-kube-state-metrics-58fcdf64fc-65kn4   1/1     Running     1 (2m16s ago)   12h
+monitoring             kube-prometheus-stack-operator-686bf47955-fn5cp             1/1     Running     1 (2m16s ago)   12h
+monitoring             prometheus-kube-prometheus-stack-prometheus-0               2/2     Running     2 (2m16s ago)   12h
+observability          alloy-7b7b5dbc89-zn6dw                                      1/1     Running     1 (2m16s ago)   12h
+observability          jaeger-6b4f96879-p7tfh                                      1/1     Running     1 (2m16s ago)   12h
+observability          loki-7fffd7df6d-9dlrx                                       1/1     Running     1 (2m16s ago)   12h
+stall-demo             chai-stall-658b5c66f8-bzpgn                                 1/1     Running     1 (2m16s ago)   11h
+stall-demo             chai-stall-658b5c66f8-m5wf2                                 1/1     Running     1 (2m17s ago)   11h
+stall-demo             loadgen-66ccb9b5b9-m5ms7                                    1/1     Running     1 (2m16s ago)   12h
+stall-prod             chai-blue-66877b6759-b8lcx                                  1/1     Running     2 (2m16s ago)   47h
+stall-prod             chai-blue-66877b6759-nnvbk                                  1/1     Running     2 (2m16s ago)   47h
+stall-prod             chai-blue-66877b6759-zlm4j                                  1/1     Running     2 (2m16s ago)   47h
+stall-prod             chai-blue-smoke                                             0/1     Completed   0               47h
+stall-prod             chai-green-5dd4ddd7b9-75sf2                                 1/1     Running     2 (2m16s ago)   47h
+stall-prod             chai-green-5dd4ddd7b9-h9hg7                                 1/1     Running     2 (2m16s ago)   47h
+stall-prod             chai-green-5dd4ddd7b9-qv297                                 1/1     Running     2 (2m16s ago)   47h
+stall-prod             chai-green-smoke                                            0/1     Completed   0               47h
+stall-staging          chai-stall-7f78745bdc-vtc78                                 1/1     Running     2 (2m16s ago)   47h
+stall-staging          chai-stall-smoke                                            0/1     Completed   0               47h
+
+$ kubectl top node
+NAME                CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+z2h-control-plane   2478m        15%      4134Mi          54%         

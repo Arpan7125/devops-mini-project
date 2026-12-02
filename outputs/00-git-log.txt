@@ -1,0 +1,62 @@
+commit 11eefeae3f61a497e08a20b5171933b298530b8e
+Author: Chai Dev <dev@stall.local>
+Date:   Wed Dec 2 15:34:14 2026 +0000
+
+    ops: monitor production with Prometheus (ServiceMonitor)
+
+ chart/chai-stall/values-prod.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+commit 84940437c23b24b39fdacbbcac3102d5a9a2ba9f
+Author: Chai Dev <dev@stall.local>
+Date:   Mon Nov 30 16:15:51 2026 +0000
+
+    feat: add vada to the menu
+
+ app/app.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit c6c8d5a1f0730161bd7e8ddf35f2eb81071984a7
+Author: Chai Dev <dev@stall.local>
+Date:   Mon Nov 30 16:14:24 2026 +0000
+
+    test: vada should be on the menu
+
+ app/tests/test_menu.py | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+commit 8dd0f59de04c2244a6f99fe78a6a08d8df75c67f
+Author: Chai Dev <dev@stall.local>
+Date:   Mon Nov 30 03:26:41 2026 +0000
+
+    Initial commit: the Chai Stall
+
+ .gitignore                                     |   3 +
+ Jenkinsfile                                    | 123 ++++++++++++
+ Jenkinsfile.dynamic                            |  30 +++
+ README.md                                      |   6 +
+ app/.dockerignore                              |   4 +
+ app/Dockerfile                                 |  13 ++
+ app/app.py                                     | 263 +++++++++++++++++++++++++
+ app/tests/test_app.py                          |  78 ++++++++
+ chart/chai-stall/Chart.yaml                    |   6 +
+ chart/chai-stall/templates/NOTES.txt           |   3 +
+ chart/chai-stall/templates/_helpers.tpl        |  17 ++
+ chart/chai-stall/templates/deployment.yaml     |  69 +++++++
+ chart/chai-stall/templates/hpa.yaml            |  22 +++
+ chart/chai-stall/templates/networkpolicy.yaml  |  23 +++
+ chart/chai-stall/templates/pdb.yaml            |  13 ++
+ chart/chai-stall/templates/service.yaml        |  13 ++
+ chart/chai-stall/templates/servicemonitor.yaml |  20 ++
+ chart/chai-stall/templates/tests/smoke.yaml    |  36 ++++
+ chart/chai-stall/values-prod.yaml              |   8 +
+ chart/chai-stall/values-staging.yaml           |   4 +
+ chart/chai-stall/values.yaml                   |  61 ++++++
+ ci/Jenkinsfile.ops                             |  17 ++
+ ci/Jenkinsfile.secrets                         |  17 ++
+ ci/pod.yaml                                    |  55 ++++++
+ jenkins/jobs/base.groovy                       |   4 +
+ jenkins/jobs/ops.groovy                        |  34 ++++
+ jenkins/jobs/pipelines.groovy                  |  31 +++
+ pipeline-config.json                           |  19 ++
+ 28 files changed, 992 insertions(+)

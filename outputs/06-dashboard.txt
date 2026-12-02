@@ -1,0 +1,6 @@
+$ kubectl -n monitoring create configmap chai-prod-dashboard --from-file=chai-prod.json=production-dashboard.json --dry-run=client -o yaml \
+    | kubectl label --local -f - grafana_dashboard=1 -o yaml | kubectl apply -f -
+configmap/chai-prod-dashboard configured
+
+$ curl -s -u admin:z2h-grafana "localhost:3000/api/search?query=Production"
+   Chai Stall: Production releases (CI/CD + monitoring)  uid: chai-prod  url: /d/chai-prod/55ed06c

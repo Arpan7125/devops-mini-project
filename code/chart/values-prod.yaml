@@ -1,0 +1,12 @@
+# Production: THREE replicas behind the Gateway, protected against drains, with network rules.
+# Three (not one or two) so a release is VISIBLE: rolling moves one Pod at a time (3 -> 4 -> 3 ...), a canary of 40% really
+# splits customers, and a node can fail without taking the stall down. Real production sizes this from load, not from a lesson.
+replicaCount: 3
+podDisruptionBudget:
+  enabled: true
+networkPolicy:
+  enabled: true
+# Mini project: production is observed. The chart then creates a ServiceMonitor; the Prometheus Operator
+# (kube-prometheus-stack, label release=kube-prometheus-stack) starts scraping /metrics every 5 s.
+serviceMonitor:
+  enabled: true

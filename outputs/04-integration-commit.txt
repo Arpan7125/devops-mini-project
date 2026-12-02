@@ -1,0 +1,33 @@
+$ cat >> ~/chai-stall/chart/chai-stall/values-prod.yaml
+  enabled: true
+# Mini project: production is observed. The chart then creates a ServiceMonitor; the Prometheus Operator
+# (kube-prometheus-stack, label release=kube-prometheus-stack) starts scraping /metrics every 5 s.
+serviceMonitor:
+  enabled: true
+
+$ git -C ~/chai-stall diff --stat
+ chart/chai-stall/values-prod.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
+$ git -C ~/chai-stall commit -am "ops: monitor production with Prometheus (ServiceMonitor)" && git -C ~/chai-stall push
+[main 11eefea] ops: monitor production with Prometheus (ServiceMonitor)
+ 1 file changed, 4 insertions(+)
+remote: . Processing 1 references        
+remote: Processed 1 references in total        
+To http://localhost:3001/z2h/chai-stall.git
+   8494043..11eefea  main -> main
+
+build #2 started by itself after the push
+waiting for build #2 ...
+#2 is waiting at Approval: [{"id":"Fb5d546cf41a3dbbfddfd288d628dace","proceedText":"Ship it","message":"Staging runs 1.0.2. Release it to production with bluegreen?","inp
+build #2: PAUSED_PENDING_INPUT
+  First run                                NOT_EXECUTED
+  Checkout                                 SUCCESS
+  Test                                     SUCCESS
+  Checks in parallel                       SUCCESS
+  Secret scan                              SUCCESS
+  Chart: lint + ask the API server         SUCCESS
+  Build image (Kaniko)                     SUCCESS
+  Scan image (Trivy)                       SUCCESS
+  Record the artifact                      SUCCESS
+  Deploy to staging                        SUCCESS
+  Approval                                 PAUSED_PENDING_INPUT

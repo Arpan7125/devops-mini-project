@@ -1,0 +1,44 @@
+$ Jenkins: chai-stall -> ci-cd -> Build with Parameters: STRATEGY=canary CANARY_PERCENT=40 INJECT_BUG=false REQUIRE_APPROVAL=false SCAN_MODE=report
+Build with Parameters (STRATEGY=canary CANARY_PERCENT=40 INJECT_BUG=false REQUIRE_APPROVAL=false SCAN_MODE=report) -> HTTP 201
+build #3
+waiting for build #3 ...
+#3 finished: SUCCESS
+build #3: SUCCESS
+  First run                                NOT_EXECUTED
+  Checkout                                 SUCCESS
+  Test                                     SUCCESS
+  Checks in parallel                       SUCCESS
+  Secret scan                              SUCCESS
+  Chart: lint + ask the API server         SUCCESS
+  Build image (Kaniko)                     SUCCESS
+  Scan image (Trivy)                       SUCCESS
+  Record the artifact                      SUCCESS
+  Deploy to staging                        SUCCESS
+  Approval                                 NOT_EXECUTED
+  Release to production                    SUCCESS
+  Declarative: Post Actions                SUCCESS
+
+--- the release decision in the console (canary / blue-green / rollback lines):
+[2026-12-02T16:34:24.037Z] + bash /opt/z2h/k8s-deploy.sh canary 1.0.3 40
+[2026-12-02T16:34:24.304Z] ▶ canary: deploying 1.0.3 to chai-green and sending 40% of traffic to it
+[2026-12-02T16:34:39.908Z] ✔ 40% of production traffic now goes to chai-green. Next: analyse, then promote or rollback
+[2026-12-02T16:34:40.458Z] + bash /opt/z2h/k8s-deploy.sh analyse canary
+[2026-12-02T16:34:40.458Z] ▶ canary soak: the 60/40 split stays for 30 s (refresh the app now: some customers see the new version)
+[2026-12-02T16:35:12.592Z] ▶ judging the canary chai-green on its own traffic
+[2026-12-02T16:35:12.592Z] http://chai-green.stall-prod.svc.cluster.local: 0 failed of 100 requests = 0% (limit 5%)
+[2026-12-02T16:35:13.139Z] + bash /opt/z2h/k8s-deploy.sh promote
+[2026-12-02T16:35:13.402Z] ✔ promoted: 100% of traffic to chai-green
+[2026-12-02T16:35:13.701Z] ✅ 1.0.3 is live in stall-prod. Look: kubectl -n stall-prod get deploy,httproute
+
+$ kubectl -n stall-prod get deploy -o wide
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                             SELEC
+chai-blue    3/3     3            3           2d    chai-stall   localhost:30500/chai-stall:1.0.2   app.k
+chai-green   3/3     3            3           2d    chai-stall   localhost:30500/chai-stall:1.0.3   app.k
+
+$ HTTPRoute weights
+chai-blue=0 chai-green=100 
+
+$ kubectl get servicemonitor -n stall-prod
+NAME         AGE
+chai-blue    55m
+chai-green   29m

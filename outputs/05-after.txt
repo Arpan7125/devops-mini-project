@@ -1,0 +1,29 @@
+Jenkins ci-cd build #2: SUCCESS
+
+$ kubectl get servicemonitor -A
+NAMESPACE    NAME                                       AGE
+stall-demo   chai-stall                                 12h
+stall-prod   chai-blue                                  2m9s
+
+$ kubectl -n stall-prod get deploy -o wide
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                             SELECTOR
+chai-blue    3/3     3            3           47h   chai-stall   localhost:30500/chai-stall:1.0.2   app.kubern
+chai-green   3/3     3            3           47h   chai-stall   localhost:30500/chai-stall:1.0.4   app.kubern
+
+$ kubectl -n stall-prod get httproute chai  (weights)
+chai-blue=100 chai-green=0 
+
+$ PromQL: count by (namespace) (up{job="chai-stall"})
+
+   {'namespace': 'stall-demo'} = 2
+   {'namespace': 'stall-prod'} = 3
+
+$ PromQL: up{job="chai-stall", namespace="stall-prod"}
+
+   {'namespace': 'stall-prod', 'pod': 'chai-blue-66877b6759-nnvbk', 'service': 'chai-blue'} = 1
+   {'namespace': 'stall-prod', 'pod': 'chai-blue-66877b6759-zlm4j', 'service': 'chai-blue'} = 1
+   {'namespace': 'stall-prod', 'pod': 'chai-blue-66877b6759-b8lcx', 'service': 'chai-blue'} = 1
+
+$ PromQL: sum by (service) (rate(http_requests_total{namespace="stall-prod"}[1m]))
+
+   {'service': 'chai-blue'} = 5.846233454469679
